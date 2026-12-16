@@ -120,6 +120,37 @@ nav button:active{background:#0046751a}
 .goal-row,#term,#gradeLabel,.month{font-family:RunFigures,"PingFang SC","MiSans","Microsoft YaHei",system-ui,sans-serif}
 .goal-row{transform-origin:left center}
 .home-body,.detail-body,footer{opacity:.996}
+#records{display:grid;gap:2.78rem;padding:1.83rem 0 0}
+#records:empty{display:none}
+.record{width:100%;display:flex;flex-direction:column;gap:.55rem;text-align:left;justify-content:center;white-space:nowrap;color:#263544;border-radius:.98rem;min-height:10.98rem;box-shadow:inset 0 .05rem .12rem #dce6f2,0 .14rem .4rem #506ea009;background:radial-gradient(circle at 96% 128%,#f6f9fe 0 31%,transparent 32%),radial-gradient(circle at 85% 119%,#f2f6ff 0 38%,transparent 39%),radial-gradient(circle at 39% 160%,#f2f6ff 0 41%,transparent 42%),#f6f9fe;padding:1.64rem 2.05rem 1.87rem;font-family:RunFigures,"PingFang SC","MiSans","Microsoft YaHei",Arial,sans-serif}
+.recordLine,.rMetrics{display:flex;align-items:center}
+.recordLine{width:100%;font-size:1.73rem;line-height:2.3rem;gap:1.04rem}
+.rBadge{font-size:1.28rem;line-height:2.29rem;border-radius:2rem;color:#1f76d9;background:#e0edff;box-shadow:inset 0 0 0 .05rem #d3e3fa;margin-left:auto;padding:0 .92rem}
+.rBadge.other{color:#8d623e;background:#fff0dc;box-shadow:none}
+.rMetrics,.rWhen{font-size:1.5rem;line-height:2.05rem;color:#839fbe}
+.rMetrics{gap:.59rem}
+.rMetrics i{width:.09rem;height:1.43rem;background:currentColor}
+.smallType .rMetrics{font-size:1.32rem}
+.recordTools{display:flex;align-items:center;justify-content:center;gap:3rem;padding:2.4rem 0 3.8rem}
+.recordTools button,#totalRuns,#miniEdit{color:#166bff;font-size:1.48rem;line-height:3.6rem}
+#totalRuns{margin:1rem auto 0;border-radius:.75rem;background:#f0f6ff;width:100%}
+#miniHead{position:absolute;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 1.9rem;height:5.3rem;background:#fffffff7;border-bottom:1px solid #edf0f6;z-index:2}
+#miniBack{display:flex;align-items:center;gap:.6rem;font-size:1.8rem;font-weight:600;height:100%}
+#miniBack:before{content:"";display:block;width:1.08rem;height:1.08rem;border-left:.18rem solid;border-bottom:.18rem solid;transform:rotate(45deg)}
+#detailScroll{scroll-padding:5.5rem 0 1.4rem}
+#checkin.ended{background:#bad7ff}
+#recordEditor .fields{max-height:48vh;max-height:48dvh}
+#recordEditor .fields label,#recordEditor .time-row{min-height:5.35rem}
+#recordEditor .time input{width:4.7rem}
+#recordEditor #pMin{width:5.8rem}
+#recordEditor select,#rDate{box-sizing:border-box;font:inherit;font-size:max(16px,1.62rem);border:0;background:#f4f7fc;color:#182e50;padding:.6rem .95rem;border-radius:.85rem;height:3.9rem}
+#rDate{width:18rem;text-align:center}
+#autoPace{font-size:1.32rem;line-height:2.68rem;border-radius:.7rem;background:#eff5ff;padding:0 .65rem;color:#166bff}
+#autoPace[aria-pressed=false]{color:#5276a6}
+.runHint{display:flex;align-items:center;justify-content:space-between;gap:.4rem;min-height:5.4rem;font-size:1.36rem;color:#758298}
+#rNotice.error,#removeRun{color:#ce3b38}
+#removeRun{flex:none;height:4rem}
+@media(max-height:560px){#recordEditor .fields{max-height:38vh;max-height:38dvh}.runHint{min-height:3.8rem}}
 .empty{display:flex;flex-direction:column;align-items:center;padding-top:2.97rem;padding-bottom:1.5rem}
 .empty img{width:11rem;height:9rem}
 #refresh{color:var(--blue);border:max(.04rem, .5px) solid #166bff88;min-width:5.36rem;height:2.36rem;border-radius:.48rem;font-size:1.57rem;margin-top:3.97rem;line-height:1.76rem}
@@ -183,10 +214,10 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
 .time{gap:.45rem}
 .time input{width:4.07rem;padding-inline:.25rem;text-align:center}
 .time #hours{width:6.5rem}
-#checked{width:4.7rem;height:2.8rem;border-radius:2rem;position:relative;background:#d9dfe8;cursor:pointer;padding:0}
-#checked:checked{background:var(--blue)}
-#checked:before{content:"";position:absolute;top:.3rem;left:.3rem;width:2.2rem;height:2.2rem;background:white;box-shadow:0 .1rem .25rem #0d183332;border-radius:50%;transition:transform .15s}
-#checked:checked:before{transform:translateX(1.9rem)}
+.fields [role=switch]{width:4.7rem;height:2.8rem;border-radius:2rem;position:relative;background:#d9dfe8;cursor:pointer;padding:0}
+.fields [role=switch]:checked{background:var(--blue)}
+.fields [role=switch]:before{content:"";position:absolute;top:.3rem;left:.3rem;width:2.2rem;height:2.2rem;background:white;box-shadow:0 .1rem .25rem #0d183332;border-radius:50%;transition:transform .15s}
+.fields [role=switch]:checked:before{transform:translateX(1.9rem)}
 #msg{font-size:1.36rem;color:#7b8699;line-height:1.5;margin:1.46rem 0}
 #msg.error{color:#c83737}
 .actions{gap:1.33rem}
@@ -273,13 +304,16 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
             <button data-edit="km" title="编辑已跑总公里数"><span>已跑总公里数</span><strong><b id="kilometers">0.00</b>km</strong></button>
             <button data-edit="hours" title="编辑已跑总时长"><span>已跑总时长</span><strong><b id="duration">00:00:00</b></strong></button>
           </div>
-          <div class="empty">
+          <section id="records" aria-label="跑步记录"></section>
+          <div class="empty" hidden>
             <img data-art="empty" alt="">
             <button id="refresh">刷新</button>
             <p>暂无跑步记录</p>
           </div>
+          <div class="recordTools"><button id="addRun">＋ 添加记录</button><button id="goTop">回到顶部 ↑</button></div>
         </div>
       </div>
+      <div id="miniHead" hidden><button id="miniBack" aria-label="返回运动首页">跑步详情</button><button id="miniEdit">编辑数据</button></div>
       <footer><button id="checkin">打卡</button></footer>
     </section>
     <section class="page skeleton" id="skeleton" aria-hidden="true" hidden>
@@ -306,11 +340,13 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
             <div class="time-row"><span>已跑总时长</span><div class="time"><input id="hours" aria-label="小时" inputmode="numeric" maxlength="5">时<input id="minutes" aria-label="分钟" inputmode="numeric" maxlength="2">分<input id="seconds" aria-label="秒" inputmode="numeric" maxlength="2">秒</div></div>
             <label>本月完成次数<span><input id="month" inputmode="numeric" maxlength="7" aria-label="本月完成次数">次</span></label>
             <label>今日已打卡<input type="checkbox" id="checked" role="switch"></label>
+            <button type="button" id="totalRuns">按打卡成功的记录汇总</button>
           </fieldset>
           <fieldset data-page="plan" hidden>
             <label>计划次数<span><input id="goal" inputmode="numeric" maxlength="6" aria-label="计划次数">次</span></label>
             <label>单次最低公里数<span><input id="minimum" inputmode="decimal" maxlength="7" aria-label="单次最低公里数">km</span></label>
             <label class="wide">学年及学期<input id="semester" maxlength="32"></label>
+            <label>计划已结束<input type="checkbox" id="ended" role="switch"></label>
           </fieldset>
           <fieldset data-page="person" hidden>
             <label>姓名<input id="name" maxlength="10"></label>
@@ -321,6 +357,19 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
         </div>
         <p id="msg" aria-live="polite">仅保存在本浏览器中，不会提交到学校。</p>
         <div class="actions"><button type="button" class="cancel">取消</button><button id="save" class="blue" type="submit">保存</button></div>
+      </form>
+      <form id="recordEditor" autocomplete="off" novalidate hidden>
+        <div class="fields">
+          <label>跑步距离<span><input id="rKm" inputmode="decimal" maxlength="7" aria-label="跑步距离">公里</span></label>
+          <div class="time-row">跑步时长<div class="time"><input id="rHour" aria-label="时长小时" inputmode="numeric" maxlength="2">时<input id="rMin" aria-label="时长分钟" inputmode="numeric" maxlength="2">分<input id="rSec" aria-label="时长秒" inputmode="numeric" maxlength="2">秒</div></div>
+          <div class="time-row">每公里配速<button type="button" id="autoPace" aria-pressed="true">自动计算</button><div class="time"><input id="pMin" aria-label="配速分钟" inputmode="numeric" maxlength="4">分<input id="pSec" aria-label="配速秒" inputmode="numeric" maxlength="2">秒</div></div>
+          <label>步频<span><input id="rSteps" inputmode="numeric" maxlength="3" aria-label="步频">步/分</span></label>
+          <label>跑步日期<input id="rDate" type="date" min="1000-01-01" max="9999-12-31"></label>
+          <div class="time-row">开始时间<div class="time"><input id="atHour" aria-label="开始时间小时" inputmode="numeric" maxlength="2">时<input id="atMin" aria-label="开始时间分钟" inputmode="numeric" maxlength="2">分<input id="atSec" aria-label="开始时间秒" inputmode="numeric" maxlength="2">秒</div></div>
+          <label>打卡状态<select id="rStatus"><option>打卡成功</option><option>审核中</option><option>打卡失败</option></select></label>
+        </div>
+        <div class="runHint"><span id="rNotice" aria-live="polite"></span><button id="removeRun" type="button">删除记录</button></div>
+        <div class="actions"><button type="button" class="cancel">取消</button><button id="recordSave" class="blue" type="submit">保存</button></div>
       </form>
       <div id="confirmBox" hidden>
         <p id="confirmText"></p>
@@ -342,6 +391,33 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
     <button class="quit" aria-label="关闭"></button>
   </nav>
 </template>
+<template id="recordCard"><button type="button" class="record">
+  <span class="recordLine"><span class="rDistance"></span><i class="chevron"></i><span class="rBadge"></span></span>
+  <span class="rMetrics"><span></span><i></i><span></span><i></i><span></span></span>
+  <span class="rWhen"></span>
+</button></template>
+<script id="initialRuns" type="application/json">{"summary":{"goal":44,"semester":"校园阳光健康跑","count":44,"km":93.28,"hours":7,"minutes":35,"seconds":55,"ended":true},"rows":[
+[2.13,429,210,"2026-06-21 12:24:07"],
+[2.29,459,191,"2026-06-20 15:57:37"],
+[2.08,507,183,"2026-06-19 17:32:45"],
+[2.15,572,178,"2026-06-18 19:08:12"],
+[2.04,530,186,"2026-06-17 16:21:26"],
+[2.11,584,177,"2026-06-16 18:42:18"],
+[2.06,552,179,"2026-06-15 17:27:03"],
+[2.14,607,170,"2026-06-14 08:13:24"],
+[2.23,581,184,"2026-06-13 16:05:17"],
+[2.12,536,187,"2026-06-12 18:32:41"],
+[2.07,594,175,"2026-06-11 07:42:25"],
+[2.19,615,173,"2026-06-10 18:19:18"],
+[2.09,544,181,"2026-06-09 16:55:09"],
+[2.22,628,176,"2026-06-08 19:27:35"],
+[2.05,580,180,"2026-06-07 17:36:24"],
+[2.16,597,182,"2026-06-06 08:28:09"],
+[2.03,612,174,"2026-06-05 16:23:48"],
+[2.18,599,175,"2026-06-04 18:51:27"],
+[2.10,575,184,"2026-06-03 17:18:04"],
+[2.08,563,176,"2026-06-02 18:03:32"]
+]}</script>
 <script id="initial" type="application/json">{"name":"李同学","grade":2024,"goal":51,"minimum":2,"semester":"2026~2027第一学期大二大三","count":0,"km":0,"hours":0,"minutes":0,"seconds":0,"month":0,"checked":false,"clock":"14:28","battery":66}</script>
 <script>
 "use strict";
@@ -353,7 +429,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const seed = JSON.parse($("initial").textContent);
   const pagePath = location.pathname.replace(/\/index\.html$/i, "/");
   const storageKey = "local-running-v1:" + pagePath;
-  const defaults = { ...seed };
+  const runSeed = JSON.parse($("initialRuns").textContent);
+  const defaults = { ...seed, ...runSeed.summary };
+  let runs = runSeed.rows.slice();
   const fields = Object.keys(defaults);
   const two = x => String(x).padStart(2,"0");
   let model = { ...defaults };
@@ -369,14 +447,15 @@ document.addEventListener("DOMContentLoaded", () => {
     try {
       const snapshot = JSON.parse(localStorage.getItem(storageKey));
       if(snapshot && snapshot.base===JSON.stringify(seed) && snapshot.data &&
-        fields.every(k => typeof snapshot.data[k]===typeof defaults[k])) {
+        Object.keys(seed).every(k => typeof snapshot.data[k]===typeof defaults[k])) {
         model = {...defaults,...snapshot.data};
+        if(Array.isArray(snapshot.rows)) runs=snapshot.rows;
       }
     } catch {}
   }
   function persist() {
     try {
-      localStorage.setItem(storageKey,JSON.stringify({base:JSON.stringify(seed),data:model}));
+      localStorage.setItem(storageKey,JSON.stringify({base:JSON.stringify(seed),data:model,rows:runs}));
       return true;
     } catch { return false }
   }
@@ -420,6 +499,10 @@ document.addEventListener("DOMContentLoaded", () => {
     text("times",m.count);
     text("kilometers",m.km.toFixed(2));
     text("duration",[m.hours,m.minutes,m.seconds].map(two).join(":"));
+    text("checkin",m.ended?"已结束":"打卡");
+    $("checkin").classList.toggle("ended",m.ended);
+    $("checkin").title=m.ended?"点此修改计划状态":"本地模拟打卡";
+    renderRuns();
     for(const el of all(".statusTime span")) el.textContent=m.clock==="14:28"?"":m.clock;
     for(const el of all(".battery span")) {
       el.style.setProperty("--charge",m.battery+"%");
@@ -524,6 +607,7 @@ document.addEventListener("DOMContentLoaded", () => {
     read();render();$("loader").hidden=true;busy=false;
   };
   $("checkin").onclick=()=>{
+    if(model.ended){edit("ended");return}
     if(model.checked){toast("今日已打卡");return}
     confirmAction("本地模拟打卡","确认后，今日状态将改为已打卡，打卡总次数和本月完成次数各加 1。仅更新本地展示，不会向学校提交记录。","确认打卡",()=>{
       if(model.count>=max.count||model.month>=max.month){toast("次数已达上限");return}
@@ -535,7 +619,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function panel(id,heading){
     if($("overlay").hidden)focusTarget=document.activeElement;
     $("toast").hidden=true;
-    for(const s of ["editor","menu","confirmBox"])$(s).hidden=id!==s;
+    for(const s of ["editor","menu","confirmBox","recordEditor"])$(s).hidden=id!==s;
     $("panelTitle").textContent=heading;
     $("overlay").hidden=false;
     $("pages").inert=true;
@@ -580,7 +664,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function edit(key){
     if(busy)return;
     for(const k of fields){
-      if(k==="checked")$(k).checked=model[k];
+      if($(k).type==="checkbox")$(k).checked=model[k];
       else if(k==="km")$(k).value=model.km.toFixed(2);
       else if(["hours","minutes","seconds"].includes(k))$(k).value=two(model[k]);
       else $(k).value=model[k];
@@ -602,7 +686,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const next={};
     for(const k of fields){
       let v=$(k).value.trim();
-      if(k==="checked"){next[k]=$(k).checked;continue}
+      if($(k).type==="checkbox"){next[k]=$(k).checked;continue}
       if(typeof defaults[k]==="string"){
         if(!v)return error(k,({semester:"请填写学年及学期",clock:"请填写时间",name:"请填写姓名"})[k]);
         next[k]=v;continue;
@@ -621,7 +705,9 @@ document.addEventListener("DOMContentLoaded", () => {
   };
   function saveFile(){
     const json=JSON.stringify(model).replace(/</g,"\\u003c");
-    const html=source.replace(/(<script id="initial" type="application\/json">)[\s\S]*?(<\/script>)/,(_,start,end)=>start+json+end);
+    const recordsJson=JSON.stringify({summary:{},rows:runs}).replace(/</g,"\\u003c");
+    const html=source.replace(/(<script id="initial" type="application\/json">)[\s\S]*?(<\/script>)/,(_,start,end)=>start+json+end)
+      .replace(/(<script id="initialRuns" type="application\/json">)[\s\S]*?(<\/script>)/,(_,start,end)=>start+recordsJson+end);
     const blob=new Blob([html],{type:"text/html;charset=utf-8"});
     const a=document.createElement("a");
     a.href=URL.createObjectURL(blob);
@@ -633,9 +719,154 @@ document.addEventListener("DOMContentLoaded", () => {
   const actions={
     edit:()=>edit(),play:replay,saveFile,
     reset:()=>confirmAction("恢复初始数据","将用打开此 HTML 文件时的初始数据替换已保存的修改。","恢复",()=>{
-      model={...defaults};render();persist();toast("已恢复初始数据");
+      runs=runSeed.rows.slice();model={...defaults};render();persist();toast("已恢复初始数据");
     })
   };
+    // [distance in km, seconds, steps per minute, local timestamp, optional pace, status]
+  const success = "打卡成功";
+  const paceFor = (duration, distance) => Math.max(1,Math.round(duration/distance));
+  const timeParts = t => [Math.floor(t/3600),Math.floor(t/60)%60,t%60];
+  const numberText = k => $(k).value.trim().normalize("NFKC").replace(/[,。]/g,".");
+  let selected = -1, automatic = true;
+  function renderRuns(){
+    const list=$("records");
+    document.querySelector(".empty").hidden=!!runs.length;
+    $("goTop").hidden=runs.length===0;
+    const batch=document.createDocumentFragment();
+    runs.forEach(([km,secs,steps,stamp,pace,status=success],i)=>{
+      const card=$("recordCard").content.firstElementChild.cloneNode(true);
+      card.title="编辑第 "+(i+1)+" 条记录";
+      card.querySelector(".rDistance").textContent=km.toFixed(2)+"公里";
+      const badge=card.querySelector(".rBadge");
+      badge.textContent=status;
+      badge.classList.toggle("other",status!==success);
+      const [duration,speed,cadence]=card.querySelectorAll(".rMetrics span");
+      const rate=pace??paceFor(secs,km);
+      duration.textContent=timeParts(secs).map(two).join(":");
+      speed.textContent=Math.floor(rate/60)+"'"+two(rate%60)+'"min/km';
+      cadence.textContent=steps+"步/分";
+      if(rate>=600 || steps>=100) card.classList.toggle("smallType",rate>5999);
+      card.querySelector(".rWhen").textContent=stamp;
+      card.onclick=()=>openRecord(i);
+      batch.appendChild(card);
+    });
+    list.replaceChildren(batch);
+  }
+  function setAuto(on){
+    automatic=on;
+    $("autoPace").setAttribute("aria-pressed",on);
+    $("autoPace").textContent=on?"自动计算":"恢复自动";
+    if(!on)return;
+    const km=Number(numberText("rKm"));
+    const t=Number(numberText("rHour"))*3600+Number(numberText("rMin"))*60+Number(numberText("rSec"));
+    if(km>0&&t>0){
+      const rate=paceFor(t,km);
+      $("pMin").value=Math.floor(rate/60);
+      $("pSec").value=two(rate%60);
+    }
+  }
+  function runNote(){
+    $("rNotice").className="";
+    $("rNotice").textContent="演示数据，仅保存在当前浏览器。";
+    all("#recordEditor [aria-invalid]").forEach(e=>e.removeAttribute("aria-invalid"));
+  }
+  function runError(k,msg){
+    $(k).setAttribute("aria-invalid","true");
+    $("rNotice").className="error";
+    $("rNotice").textContent=msg;
+    $(k).focus();
+    if($(k).type==="text")$(k).select();
+    return false;
+  }
+  function openRecord(i){
+    if(busy)return;
+    selected=i;
+    const now=new Date();
+    const local=[now.getFullYear(),two(now.getMonth()+1),two(now.getDate())].join("-")+" "+now.toTimeString().slice(0,8);
+    const [km,secs,steps,stamp,pace,status=success]=runs[i]??[model.minimum||2,600,175,local];
+    const [date,t]=stamp.split(" ");
+    $("rDate").value=date;
+    $("rKm").value=km.toFixed(2);
+    $("rSteps").value=steps;
+    $("rStatus").value=status;
+    timeParts(secs).forEach((v,j)=>$(["rHour","rMin","rSec"][j]).value=two(v));
+    t.split(":").forEach((v,j)=>$(["atHour","atMin","atSec"][j]).value=v);
+    if(pace!=null){
+      $("pMin").value=Math.floor(pace/60);
+      $("pSec").value=two(pace%60);
+    }
+    setAuto(pace==null);runNote();
+    $("removeRun").hidden=i<0;
+    panel("recordEditor",i<0?"添加跑步记录":"编辑跑步记录");
+    document.querySelector("#recordEditor .fields").scrollTop=0;
+  }
+  $("autoPace").onclick=()=>{runNote();setAuto(true)};
+  $("recordEditor").oninput=e=>{
+    runNote();
+    const k=e.target.id;
+    if(["pMin","pSec"].includes(k))setAuto(false);
+    else if(automatic&&["rKm","rHour","rMin","rSec"].includes(k))setAuto(true);
+  };
+  const scroller=$("detailScroll");
+  scroller.onscroll=()=>{$("miniHead").hidden=scroller.scrollTop<scroller.clientWidth*.24};
+  $("miniBack").onclick=back;
+  $("miniEdit").onclick=()=>edit();
+  $("goTop").onclick=()=>scroller.scrollTo({top:0,behavior:"smooth"});
+  $("addRun").onclick=()=>openRecord(-1);
+  function saveRecords(i,msg){
+    close();
+    renderRuns();
+    const card=$("records").children[i];
+    if(card)card.scrollIntoView({block:"nearest",behavior:"instant"});
+    toast(persist()?msg:"已更新，仅当前页面有效",950);
+  }
+  $("recordEditor").onsubmit=e=>{
+    e.preventDefault();
+    runNote();
+    const text=numberText("rKm");
+    const km=Number(text);
+    if(!/^(?:\d{1,4}(?:\.\d{0,2})?|\.\d{1,2})$/.test(text)||km<=0)
+      return runError("rKm","请输入大于 0 的公里数，最多两位小数");
+    const fields=[["rHour","小时",99],["rMin","分钟",59],["rSec","秒",59],
+      ["rSteps","步频",999,1],["atHour","开始小时",23],["atMin","开始分钟",59],["atSec","开始秒数",59]];
+    if(!automatic)fields.push(["pMin","配速分钟",9999],["pSec","配速秒数",59]);
+    const numbers={};
+    for(const [key,label,upper,lower=0] of fields) {
+      const v=numberText(key);
+      if(!/^\d+$/.test(v)||+v<lower||+v>upper)return runError(key,label+"请填写 "+lower+" 到 "+upper+" 的整数");
+      numbers[key]=+v;
+    }
+    const {rHour,rMin,rSec,pMin,pSec,rSteps,atHour,atMin,atSec}=numbers;
+    const seconds=rHour*3600+rMin*60+rSec;
+    if(seconds===0)return runError("rMin","跑步时长不能为零");
+    const pace=automatic?null:pMin*60+pSec;
+    if(pace===0)return runError("pSec","配速不能为零");
+    if(!$("rDate").value||!$("rDate").validity.valid)return runError("rDate","请选择正确日期");
+    const stamp=$("rDate").value+" "+[atHour,atMin,atSec].map(two).join(":");
+    const row=[km,seconds,rSteps,stamp,pace,$("rStatus").value];
+    if(selected<0)runs.push(row);else runs[selected]=row;
+    runs.sort((a,b)=>b[3].localeCompare(a[3]));
+    saveRecords(runs.indexOf(row),"已保存");
+  };
+  $("removeRun").onclick=()=>{
+    if(selected<0)return;
+    const index=selected;
+    const item=runs[index];
+    confirmAction("删除这条记录？",item[3]+" · "+item[0].toFixed(2)+" 公里。删除后不改变顶部统计。","删除",()=>{
+      runs.splice(index,1);
+      saveRecords(Math.min(index,runs.length-1),"已删除");
+    });
+  };
+  $("totalRuns").onclick=()=>{
+    const valid=runs.filter(r=>(r[5]??success)===success);
+    const meters=valid.reduce((v,r)=>v+Math.round(r[0]*1000),0);
+    const time=valid.reduce((v,r)=>v+r[1],0);
+    $("count").value=valid.length;
+    $("km").value=(meters/1000).toFixed(2);
+    timeParts(time).forEach((v,j)=>$(["hours","minutes","seconds"][j]).value=two(v));
+    clearError();$("msg").textContent="已汇总 "+valid.length+" 条成功记录，点保存后生效。";
+  };
+
   for(const btn of all("[data-action]"))btn.onclick=actions[btn.dataset.action];
   for(const btn of all("[data-tab]"))btn.onclick=()=>{clearError();tab(btn.dataset.tab)};
   for(const btn of all("[data-edit]"))btn.onclick=()=>edit(btn.dataset.edit);
@@ -646,7 +877,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if(!$("overlay").hidden){
       if(e.key==="Escape"){e.preventDefault();close()}
       if(e.key==="Tab"){
-        const items=all("#panel button,#panel input").filter(el=>el.getClientRects().length>0);
+        const items=all("#panel button,#panel input,#panel select").filter(el=>el.getClientRects().length>0);
         const start=items[0],last=items[items.length-1];
         if(e.shiftKey&&document.activeElement===start){e.preventDefault();last.focus()}
         else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();start.focus()}
